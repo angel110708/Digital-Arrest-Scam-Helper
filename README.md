@@ -1,20 +1,32 @@
+
 print("================================")
 print(" DIGITAL ARREST SCAM HELPER")
 print("================================")
 
 print("Welcome!")
 print("I can help you with digital arrest scam awareness.")
-
 print()
 print("You can ask me about:")
-print("1. Suspicious calls")
+print("1. Suspicious calls and messages")
 print("2. Financial cyber fraud")
 print("3. Cyber crime helpline")
+
+
+# CHATBOT FUNCTION
+
 def chatbot(question):
     question = question.lower()
 
-    # 1. Chakshu and suspicious messages
-    if any(word in question for word in [
+    # 1. Arrest-related questions
+    if "arrest" in question:
+        return (
+            "I cannot confirm arrest procedures from my Fact Sheet. "
+            "Please verify through official government channels.\n"
+            "Fact Sheet Reference: Section 3 - Safety Guidance"
+        )
+
+    # 2. Chakshu and suspicious messages
+    elif any(word in question for word in [
         "chakshu", "suspicious call", "suspicious sms",
         "suspicious whatsapp", "suspicious message",
         "fraudulent call", "fraudulent message"
@@ -26,7 +38,7 @@ def chatbot(question):
             "Fact Sheet Reference: Section 1 - Chakshu"
         )
 
-    # 2. Financial cyber fraud
+    # 3. Financial cyber fraud
     elif any(word in question for word in [
         "lost money", "money lost", "money stolen",
         "financial fraud", "online fraud"
@@ -38,7 +50,7 @@ def chatbot(question):
             "Fact Sheet Reference: Section 2 - Cyber Crime Portal"
         )
 
-    # 3. OTP and password safety
+    # 4. OTP and password safety
     elif any(word in question for word in [
         "otp", "password", "bank details",
         "banking details", "share my details"
@@ -49,7 +61,7 @@ def chatbot(question):
             "Fact Sheet Reference: Section 3 - Safety Guidance"
         )
 
-    # 4. Video call safety
+    # 5. Video call safety
     elif any(word in question for word in [
         "video call", "police id", "police identity"
     ]):
@@ -59,7 +71,7 @@ def chatbot(question):
             "Fact Sheet Reference: Section 3 - Safety Guidance"
         )
 
-    # 5. Threats and money demands
+    # 6. Threats and money demands
     elif any(word in question for word in [
         "pay to close", "transfer money",
         "money under threat", "police case"
@@ -70,7 +82,7 @@ def chatbot(question):
             "Fact Sheet Reference: Section 3 - Safety Guidance"
         )
 
-    # 6. Cybercrime portal
+    # 7. Cybercrime portal
     elif any(word in question for word in [
         "cybercrime portal", "report cybercrime",
         "how can i report cybercrime", "cybercrime.gov.in"
@@ -81,7 +93,7 @@ def chatbot(question):
             "Fact Sheet Reference: Section 2 - Cyber Crime Portal"
         )
 
-    # 7. Helpline
+    # 8. Helpline
     elif "1930" in question or "helpline" in question:
         return (
             "1930 is the helpline for financial cyber fraud.\n"
@@ -90,19 +102,13 @@ def chatbot(question):
         )
 
     else:
-        return "I don't know. This information is not available in my Fact Sheet."
-while True:
-    user_question = input("\nYou: ")
+        return (
+            "I don't know. This information is not available "
+            "in my Fact Sheet."
+        )
 
-    if user_question.lower() == "exit":
-        print("Chatbot: Stay safe online!")
-        break
 
-    answer = chatbot(user_question)
-    print("Chatbot:", answer)
-print("\n--- CHATBOT TESTING ---")
-
-print("\n--- 15 QUESTIONS TESTING ---")
+# TEST QUESTIONS: 15
 
 test_questions = [
     "Where can I report suspicious calls?",
@@ -122,34 +128,24 @@ test_questions = [
     "How can I report a suspicious WhatsApp message?"
 ]
 
-for i, question in enumerate(test_questions, 1):
-    print("\nTest", i)
-    print("Question:", question)
-    print("Answer:", chatbot(question))
 
-for question in test_questions:
-    print("\nQuestion:", question)
-    print("Answer:", chatbot(question))   
-print("\n--- SMS MESSAGE TESTING ---")
+# UCI DATASET: 10 MESSAGES
 
-sms_messages = [
-    "Hey, are we meeting today?",
-    "Please call me when you are free.",
-    "Congratulations! You have won a free gift.",
-    "Your account needs verification. Visit this link.",
-    "I will reach home in 10 minutes.",
-    "Claim your reward now!",
-    "Are you coming to college tomorrow?",
-    "You have won a special prize. Claim now.",
-    "Please send me the notes.",
-    "Urgent! You have received a bonus reward."
+uci_messages = [
+    "WINNER!! As a valued network customer you have been selected to receivea £900 prize reward!",
+    "Had your contract mobile 11 Mnths? Latest Motorola, Sony Ericsson & Nokia phones FREE.",
+    "I'm gonna be home soon and i don't want to talk about this stuff anymore tonight, k? I've cried enough today.",
+    "SIX chances to win CASH! From 100 to 20,000 pounds txt> CSH11 and send to 87575.",
+    "URGENT! You have won a 1 week FREE membership in our £100,000 Prize Jackpot!",
+    "What you doing?how are you?",
+    "Ok lar... Joking wif u oni...",
+    "Cos i was out shopping wif darren jus now",
+    "dun say so early hor... U c already then say...",
+    "FreeMsg: Txt: CALL to No: 86888 & claim your reward of 3 hours talk time to use from your phone now!"
 ]
 
-for i, message in enumerate(sms_messages, 1):
-    print("\nSMS Test", i)
-    print("Message:", message)
-    print("Chatbot:", chatbot(message))
-print("\n--- FICTIONAL INDIAN SCAM MESSAGE TESTING ---")
+
+# FICTIONAL INDIAN SCAM MESSAGES: 3
 
 scam_messages = [
     "Your bank account will be blocked. Share your OTP immediately.",
@@ -157,22 +153,71 @@ scam_messages = [
     "Your Aadhaar will be suspended. Click this unknown link immediately."
 ]
 
-for i, message in enumerate(scam_messages, 1):
-    print("\nScam Test", i)
-    print("Message:", message)
-    print("Chatbot:", chatbot(message))
-print("\n--- UCI DATASET TESTING ---")
 
-uci_messages = [
-    "WINNER!! As a valued network customer you have been selected to receivea £900 prize reward!",
-    "Had your contract mobile 11 Mnths? Latest Motorola, Sony Ericsson & Nokia phones FREE.",
-    "I'm gonna be home soon and i don't want to talk about this stuff anymore tonight, k? I've cried enough today.",
-    "SIX chances to win CASH! From 100 to 20,000 pounds txt> CSH11 and send to 87575.",
-    "URGENT! You have won a 1 week FREE membership in our £100,000 Prize Jackpot!"
+# COMBINE ALL 28 TESTS
 
-]
+all_tests = []
 
-for i, message in enumerate(uci_messages, 1):
-    print("\nUCI Test", i)
-    print("Message:", message)
-    print("Chatbot:", chatbot(message))            
+for question in test_questions:
+    all_tests.append(("Question", question))
+
+for message in uci_messages:
+    all_tests.append(("UCI Message", message))
+
+for message in scam_messages:
+    all_tests.append(("Fictional Scam Message", message))
+
+
+# RUN TESTS AND SAVE ACTUAL OUTPUTS
+
+print("\n--- CHATBOT TESTING ---")
+
+with open("test_results.txt", "w") as file:
+
+    file.write("DIGITAL ARREST SCAM HELPER\n")
+    file.write("TEST EVALUATION RESULTS\n\n")
+
+    for i, test in enumerate(all_tests, 1):
+
+        category, text = test
+        answer = chatbot(text)
+
+        print("\nTest", i)
+        print("Category:", category)
+        print("Input:", text)
+        print("Output:", answer)
+
+        file.write("Test " + str(i) + "\n")
+        file.write("Category: " + category + "\n")
+        file.write("Input: " + text + "\n")
+        file.write("Actual Output: " + answer + "\n")
+        file.write("Classification: Pending manual review\n")
+        file.write("--------------------------------\n")
+
+    file.write("\nTEST SUMMARY\n")
+    file.write("Questions: 15\n")
+    file.write("UCI Messages: 10\n")
+    file.write("Fictional Messages: 3\n")
+    file.write("Total Tests: " + str(len(all_tests)) + "\n")
+    file.write("Grounded percentage: Not calculated yet\n")
+
+print("\nTotal Tests:", len(all_tests))
+print("Test results saved successfully in test_results.txt")
+
+
+# INTERACTIVE CHATBOT
+
+print("\n--- START CHATBOT ---")
+print("Type 'exit' to stop.")
+
+while True:
+
+    user_question = input("\nYou: ")
+
+    if user_question.lower() == "exit":
+        print("Chatbot: Stay safe online!")
+        break
+
+    answer = chatbot(user_question)
+    print("Chatbot:", answer)
+
